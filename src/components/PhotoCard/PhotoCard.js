@@ -1,3 +1,5 @@
+import "./PhotoCard.css";
+
 export class PhotoCard {
   constructor(photo) {
     this.photo = photo;

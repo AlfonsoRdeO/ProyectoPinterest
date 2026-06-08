@@ -1,3 +1,5 @@
+import "./Header.css";
+
 export class Header {
   constructor(onLogoClick) {
     this.onLogoClick = onLogoClick;

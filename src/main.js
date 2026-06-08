@@ -1,7 +1,8 @@
 import "./style.css";
-import { Header } from "./components/Header.js";
-import { SearchBar } from "./components/SearchBar.js";
-import { Gallery } from "./components/Gallery.js";
+import { Header } from "./components/Header/Header.js";
+import { SearchBar } from "./components/SearchBar/SearchBar.js";
+import { Gallery } from "./components/Gallery/Gallery.js";
+import { Footer } from "./components/Footer/Footer.js";
 import { UnsplashService } from "./services/unsplash.js";
 
 class PinterestApp {
@@ -16,22 +17,25 @@ class PinterestApp {
   async init() {
     const root = document.getElementById("root");
 
-    // Crear Header
     const header = new Header(() => this.resetApp());
     root.appendChild(header.render());
 
-    // Crear SearchBar
+    const main = document.createElement("main");
+    main.className = "app-main";
+
     this.searchBar = new SearchBar((query) => this.performSearch(query));
-    root.appendChild(this.searchBar.render());
+    main.appendChild(this.searchBar.render());
 
-    // Crear Gallery
     this.gallery = new Gallery();
-    root.appendChild(this.gallery.render());
+    main.appendChild(this.gallery.render());
 
-    // Cargar imágenes iniciales
+    root.appendChild(main);
+
+    const footer = new Footer();
+    root.appendChild(footer.render());
+
     await this.loadPhotos();
 
-    // Scroll infinito
     window.addEventListener("scroll", () => this.handleScroll());
   }
 
@@ -48,6 +52,12 @@ class PinterestApp {
 
     if (photos.length === 0) {
       this.hasMore = false;
+
+      if (this.gallery.getPhotos().length === 0) {
+        this.gallery.showMessage(
+          "No se encontraron imágenes. Comprueba tu conexión o la clave de la API."
+        );
+      }
     } else {
       const formattedPhotos = photos.map((photo) =>
         UnsplashService.formatPhotoData(photo)
@@ -87,7 +97,5 @@ class PinterestApp {
   }
 }
 
-// Inicializar la aplicación
 const app = new PinterestApp();
 app.init();
-

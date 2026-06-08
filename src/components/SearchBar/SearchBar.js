@@ -1,3 +1,5 @@
+import "./SearchBar.css";
+
 export class SearchBar {
   constructor(onSearch) {
     this.onSearch = onSearch;
@@ -6,6 +8,11 @@ export class SearchBar {
   render() {
     const searchContainer = document.createElement("div");
     searchContainer.className = "search-bar";
+
+    const label = document.createElement("label");
+    label.className = "search-bar__label";
+    label.htmlFor = "searchInput";
+    label.textContent = "Buscar imágenes";
 
     const input = document.createElement("input");
     input.type = "text";
@@ -19,7 +26,9 @@ export class SearchBar {
       }
     });
 
+    searchContainer.appendChild(label);
     searchContainer.appendChild(input);
+
     return searchContainer;
   }
 
